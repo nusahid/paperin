@@ -16,6 +16,7 @@ type State = {
   documents: Document[];
   activeId: string | null;
   mergeIds: string[];
+  compressId: string | null;
   splitId: string | null;
   selected: number[];
   busy: string | null;
@@ -40,6 +41,7 @@ export const useApp = create<State>((update) => ({
   documents: [],
   activeId: null,
   mergeIds: [],
+  compressId: null,
   splitId: null,
   selected: [],
   busy: null,
@@ -51,6 +53,7 @@ export const useApp = create<State>((update) => ({
     reader: false,
     merge: false,
     split: false,
+    compress: false,
     convert: false,
     rearrange: false,
   },

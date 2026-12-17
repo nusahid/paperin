@@ -1,3 +1,4 @@
+import type { CompressionPlan, CompressionResult } from "./compression";
 import type { SignatureExport, SignatureImage } from "./signature";
 import type { RearrangeInspection, RearrangePlan } from "./rearrange";
 import type {
@@ -7,7 +8,7 @@ import type {
   ConversionStart,
 } from "./conversion";
 export type Workspace =
-  "home" | "reader" | "merge" | "split" | "rearrange" | "convert";
+  "home" | "reader" | "merge" | "split" | "rearrange" | "convert" | "compress";
 export type Source = { id: string; pages: number[] };
 export type Output = { name: string; sources: Source[] };
 export type ExportPlan = { outputs: Output[] };
@@ -20,6 +21,8 @@ export type LocalFile = {
 export type SavedFile = { id: string; name: string };
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 export interface PaperinAPI {
+  compress(plan: CompressionPlan): Promise<Result<CompressionResult | null>>;
+  cancelCompression(): Promise<Result<void>>;
   inspectRearrange(id: string): Promise<Result<RearrangeInspection>>;
   exportRearrange(plan: RearrangePlan): Promise<Result<SavedFile | null>>;
   cancelRearrange(): Promise<Result<void>>;

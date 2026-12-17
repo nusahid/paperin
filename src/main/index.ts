@@ -32,7 +32,7 @@ import {
 } from "../shared/signature";
 import { signatureJob } from "./pdf-engine/signature/signature-service";
 import { setupConversionIPC } from "./conversion-ipc";
-import { setupRearrangeIPC } from "./rearrange-ipc";
+import { setupDocumentIPC } from "./document-ipc";
 
 app.commandLine.appendSwitch("disable-background-networking");
 app.commandLine.appendSwitch("disable-component-update");
@@ -135,7 +135,7 @@ function handle(channel: string, callback: (payload: any) => Promise<unknown>) {
   });
 }
 function setupIPC() {
-  setupRearrangeIPC({
+  setupDocumentIPC({
     handle,
     window: () => mainWindow,
     files,

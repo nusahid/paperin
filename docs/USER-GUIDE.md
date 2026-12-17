@@ -60,6 +60,17 @@ When the grid has focus, arrows navigate thumbnails, Space toggles selection, Ct
 
 Rearrange preserves page content without converting it to images. It blocks digital signatures and signature fields. Password-protected documents require a valid password and permission to assemble pages; their output remains encrypted. Warnings identify bookmarks, custom page labels, and interactive forms that need review. Leaving with unsaved changes asks whether to keep editing or discard changes back to the last saved order. Sessions are kept only in memory.
 
+## Compress a PDF
+
+1. Choose **Compress** in the sidebar, then **Open PDF**, or drop a PDF into the workspace. In Reader, choose **Compress this PDF**.
+2. Choose **Target size** and enter your upload limit, such as **700 KB** or **1.5 MB**. Paperin counts 1 KB as 1,000 bytes. Choose **Lossless** to keep the original image quality.
+3. Select **Compress & save as** and choose a new filename. **Cancel compression** stops processing before the copy is saved.
+4. Check the size and percentage saved. Select **Open file** to review fine print, diagrams and photos in the new copy.
+
+Paperin first compresses the PDF structure. If needed, Target size also reduces the resolution and JPEG quality of supported images. Existing text stays selectable. Photos and scans often shrink the most. Already optimized PDFs, text-heavy files, attachments and images with special color spaces or masks can limit savings. No new file is saved if the result would be as large as the original or larger.
+
+If the smallest available copy exceeds the target, Paperin shows its size and asks whether to save it. Encrypted documents, signed PDFs and signature fields are excluded.
+
 ## Add a signature image
 
 1. Open a PDF in **Reader**, then click **Add Signature**.

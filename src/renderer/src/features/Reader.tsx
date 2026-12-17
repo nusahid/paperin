@@ -19,6 +19,7 @@ import {
   Save,
   FileImage,
   ArrowDownUp,
+  Shrink,
 } from "lucide-react";
 import { useApp, type Document } from "../store";
 import { PdfPage } from "../components/PdfPage";
@@ -33,7 +34,10 @@ export function Reader({
   onConvert,
 }: {
   onOpen: () => void;
-  onOrganize: (mode: "merge" | "split" | "rearrange", doc: Document) => void;
+  onOrganize: (
+    mode: "merge" | "split" | "rearrange" | "compress",
+    doc: Document,
+  ) => void;
   onConvert: (doc: Document, page: number) => void;
 }) {
   const { documents, activeId } = useApp();
@@ -446,6 +450,17 @@ export function Reader({
               onClick={() => onOrganize("rearrange", doc)}
             >
               <ArrowDownUp size={18} />
+            </button>
+          )}
+          {!signing && (
+            <button
+              className="icon-button"
+              aria-label="Compress this PDF"
+              title="Compress this PDF"
+              disabled={!!busy}
+              onClick={() => onOrganize("compress", doc)}
+            >
+              <Shrink size={18} />
             </button>
           )}
           {!signing && (

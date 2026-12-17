@@ -1,3 +1,4 @@
+import { hasSignature } from "../has-signature";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 import {
@@ -14,27 +15,7 @@ export async function inspectRearrange(location: string) {
   const pdf = await PDFDocument.load(await fs.readFile(location), {
     updateMetadata: false,
   });
-  const pending: PDFObject[] = pdf.context
-    .enumerateIndirectObjects()
-    .map(([, object]) => object);
-  const visited = new Set<PDFObject>();
-  let signature = false;
-  while (pending.length) {
-    const object = pending.pop()!;
-    if (visited.has(object)) continue;
-    visited.add(object);
-    if (object instanceof PDFArray) pending.push(...object.asArray());
-    const dict = object instanceof PDFRawStream ? object.dict : object;
-    if (!(dict instanceof PDFDict)) continue;
-    if (
-      dict.has(PDFName.of("ByteRange")) ||
-      dict.has(PDFName.of("DocMDP")) ||
-      dict.lookup(PDFName.of("Type")) === PDFName.of("Sig") ||
-      dict.lookup(PDFName.of("FT")) === PDFName.of("Sig")
-    )
-      signature = true;
-    pending.push(...dict.entries().map(([, value]) => value));
-  }
+  const signature = hasSignature(pdf);
   const warnings: string[] = [];
   if (pdf.catalog.has(PDFName.of("Outlines")))
     warnings.push("Review bookmarks and document links after saving.");

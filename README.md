@@ -4,7 +4,7 @@
 
 # Paperin
 
-**Read, merge, split, rearrange, convert, and add signature images to PDFs right on your computer.**
+**Read, merge, split, rearrange, compress, convert, and add signature images to PDFs right on your computer.**
 
 Paperin is an offline PDF workspace for Windows. No account or document uploads required. Free and open source under the MIT license.
 
@@ -37,6 +37,7 @@ The installer is currently unsigned. If Windows displays an unknown publisher wa
 | **Merge**                    | Combine multiple PDFs, arrange their order, and preview the result before saving.                                                |
 | **Split**                    | Extract pages, remove pages from a copy, split by ranges, or create a PDF every N pages.                                         |
 | **Rearrange**                | Drag one or several pages, reverse the current order, undo/redo, preview, and save a new PDF without rasterizing pages.          |
+| **Compress**                 | Set a target in KB or MB, or choose lossless compression. Save a smaller copy with searchable text intact.                       |
 | **Convert**                  | Combine JPG/PNG images into a PDF, or export PDF pages as JPG/PNG with page selection, DPI, preview, progress, and cancellation. |
 | **Add Signature**            | Import a PNG signature image, adjust its position and size, and save a new PDF.                                                  |
 | **Local processing**         | Open and process documents without accounts, uploads, or cloud services.                                                         |
@@ -50,6 +51,7 @@ The app and documentation are in English. The guides use the button labels shown
 - Internet access is needed to download the installer. Once installed, you can read and process PDFs offline.
 - The current import limit is **512 MB per PDF**. Memory usage increases with the size and number of open documents.
 - Converter images and rendered pages are limited to **40 megapixels** and 32,767 pixels per dimension. Image inputs are limited to 128 MB each and 512 MB per batch. Only one export runs at a time.
+- Target size is a goal. Results depend on the embedded images and the size of the remaining content. Compression skips encrypted and digitally signed PDFs, including signature fields. See [Compress a PDF](docs/USER-GUIDE.md#compress-a-pdf).
 - Search works on PDFs with a text layer. OCR for scanned documents is not available.
 - Added signatures are **visual images**. They do not provide identity verification or certificate-based digital signing.
 - The signature editor does not support encrypted PDFs, documents with existing digital signatures, or signature form fields.

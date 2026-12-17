@@ -1,3 +1,4 @@
+import { Compress } from "./features/compress/Compress";
 import { useEffect, useRef, useState } from "react";
 import { version as appVersion } from "../../../package.json";
 import {
@@ -21,6 +22,7 @@ import {
   X,
   ArrowLeftRight,
   ArrowDownUp,
+  Shrink,
 } from "lucide-react";
 import type {
   ExportPlan,
@@ -125,6 +127,8 @@ export function App() {
         mergeIds: [...current.mergeIds, ...added.map((d) => d.id)],
         dirty: true,
       });
+    else if (target === "compress")
+      set({ workspace: "compress", compressId: added[0].id });
     else if (target === "rearrange") {
       useRearrange.getState().begin(added[0].id, added[0].pageCount);
       set({ workspace: "rearrange", dirty: false });
@@ -256,7 +260,14 @@ export function App() {
       set({ busy: null });
     }
   }
-  function organize(mode: "merge" | "split" | "rearrange", doc: Document) {
+  function organize(
+    mode: "merge" | "split" | "rearrange" | "compress",
+    doc: Document,
+  ) {
+    if (mode === "compress") {
+      set({ workspace: mode, compressId: doc.id, saved: [] });
+      return;
+    }
     if (mode === "rearrange") {
       if (useRearrange.getState().documentId !== doc.id)
         useRearrange.getState().begin(doc.id, doc.pageCount);
@@ -305,6 +316,7 @@ export function App() {
     { id: "merge" as const, label: "Merge", Icon: Layers2 },
     { id: "split" as const, label: "Split", Icon: Scissors },
     { id: "rearrange" as const, label: "Rearrange", Icon: ArrowDownUp },
+    { id: "compress" as const, label: "Compress", Icon: Shrink },
     { id: "convert" as const, label: "Convert", Icon: ArrowLeftRight },
   ];
   return (
@@ -333,10 +345,10 @@ export function App() {
         setDragging(false);
         const files = Array.from(event.dataTransfer.files);
         if (
-          workspace === "rearrange" &&
+          (workspace === "rearrange" || workspace === "compress") &&
           (files.length !== 1 || !files[0].name.toLowerCase().endsWith(".pdf"))
         ) {
-          set({ error: "Choose one PDF at a time to rearrange." });
+          set({ error: `Choose one PDF at a time to ${workspace}.` });
           return;
         }
         if (
@@ -491,6 +503,15 @@ export function App() {
               onBack={() => navigate("home")}
             />
           )}
+          {workspace === "compress" && (
+            <Compress
+              key={state.compressId}
+              onOpen={() => void open("compress")}
+              onOpenSaved={(id) =>
+                void importAction(() => window.paperin.openSaved(id), "reader")
+              }
+            />
+          )}
           {workspace === "convert" && (
             <Convert
               onOpenImages={() =>
@@ -518,9 +539,11 @@ export function App() {
             Drop to{" "}
             {workspace === "merge"
               ? "add documents to your merge"
-              : workspace === "split"
-                ? "start splitting your document"
-                : "open your documents"}
+              : workspace === "compress"
+                ? "compress your PDF"
+                : workspace === "split"
+                  ? "start splitting your document"
+                  : "open your documents"}
             .
           </p>
         </div>

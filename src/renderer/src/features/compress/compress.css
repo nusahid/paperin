@@ -1,0 +1,150 @@
+.compress-workspace .workspace-header button {
+  margin-left: auto;
+}
+.compress-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 32%, 410px);
+  min-height: 0;
+  flex: 1;
+}
+.compress-preview {
+  display: flex;
+  flex-direction: column;
+  background: #f2f5fa;
+  min-height: 0;
+}
+.compress-paper {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+}
+.compress-paper .pdf-page {
+  box-shadow: 0 4px 17px #2537591a;
+  outline: 1px solid #e1e6ef;
+}
+.compress-pages,
+.compress-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #61708a;
+}
+.compress-pages {
+  margin: 0 auto 20px;
+  background: white;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.compress-settings {
+  padding: 30px 26px;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  font-size: 12px;
+}
+.compress-settings h2 {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compress-settings p {
+  color: #657289;
+  font-size: 11px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+.compress-settings .compress-problem {
+  color: #a1560d;
+}
+.compress-modes {
+  display: flex;
+  border-radius: 9px;
+  background: #eef2f8;
+  padding: 4px;
+  margin: 25px 0 22px;
+}
+.compress-modes button {
+  border: 0;
+  border-radius: 6px;
+  flex: 1;
+  height: 34px;
+  background: transparent;
+  font-weight: 600;
+  color: #657289;
+  font-size: 11px;
+}
+.compress-modes button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #25375920;
+  color: var(--accent);
+}
+.compress-settings label {
+  font-size: 11px;
+  font-weight: 600;
+}
+.compress-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+.compress-input input,
+.compress-input select {
+  border-radius: 7px;
+  border: 1px solid #d5dbe7;
+  background: white;
+  padding: 10px 12px;
+  color: inherit;
+}
+.compress-input input {
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+}
+.compress-settings > .button {
+  width: 100%;
+  margin-top: 24px;
+  height: 42px;
+}
+.compress-note {
+  margin-top: 14px;
+  font-size: 10px;
+  gap: 5px;
+}
+.compress-result {
+  margin-top: 20px;
+  background: #f0faf7;
+  color: #13654d;
+  padding: 17px;
+  border: 1px solid #ccebe1;
+  border-radius: 10px;
+  font-size: 11px;
+}
+.compress-result strong,
+.compress-result > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.compress-result > div:first-of-type {
+  font-size: 17px;
+  color: #202735;
+  font-weight: 600;
+  margin: 13px 0 7px;
+}
+.compress-result .notification-links {
+  gap: 16px;
+  margin-top: 14px;
+}
+@media (max-height: 720px) {
+  .compress-settings {
+    padding: 18px 20px;
+  }
+  .compress-modes {
+    margin: 16px 0;
+  }
+}

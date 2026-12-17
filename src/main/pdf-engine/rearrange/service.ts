@@ -1,7 +1,6 @@
-import { Worker } from "node:worker_threads";
+import { documentJob, snapshotDocument } from "../document-job";
 import path from "node:path";
 import fs from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { runQpdf, type RegisteredFile } from "../../pdf-engine";
 import { validatePermutation } from "../../../shared/rearrange";
 import type { inspectRearrange } from "./inspect";
@@ -11,45 +10,7 @@ export function inspectJob(
   location: string,
   signal?: AbortSignal,
 ): Promise<Inspection> {
-  return new Promise((resolve, reject) => {
-    signal?.throwIfAborted();
-    const worker = new Worker(path.join(__dirname, "rearrange-worker.js"), {
-      workerData: { location },
-    });
-    const abort = () => {
-      void worker
-        .terminate()
-        .then(() => reject(new Error("Saving cancelled.")));
-    };
-    signal?.addEventListener("abort", abort, { once: true });
-    const timer = setTimeout(() => {
-      void worker
-        .terminate()
-        .then(() => reject(new Error("PDF validation timed out.")));
-    }, 120000);
-    const cleanup = () => {
-      clearTimeout(timer);
-      signal?.removeEventListener("abort", abort);
-    };
-    worker.once("message", (result) => {
-      cleanup();
-      result.ok ? resolve(result.value) : reject(new Error(result.error));
-    });
-    worker.once("error", () => {
-      cleanup();
-      reject(new Error("This PDF couldn't be validated safely."));
-    });
-    worker.once("exit", (code) => {
-      cleanup();
-      reject(
-        new Error(
-          code
-            ? "PDF validation stopped."
-            : "PDF validation returned no result.",
-        ),
-      );
-    });
-  });
+  return documentJob("rearrange-worker.js", { location }, signal);
 }
 export async function snapshotSource(
   binary: string,
@@ -57,26 +18,9 @@ export async function snapshotSource(
   directory: string,
   signal?: AbortSignal,
 ) {
-  const bytes = await fs.readFile(file.path);
-  if (
-    file.hash &&
-    createHash("sha256").update(bytes).digest("hex") !== file.hash
-  )
-    throw new Error(
-      "This PDF has changed on disk. Reopen it before rearranging pages.",
-    );
-  const snapshot = path.join(directory, "source.pdf");
-  await fs.writeFile(snapshot, bytes, { flag: "wx" });
-  const password =
-    file.password !== undefined ? [`--password=${file.password}`] : [];
-  const info = JSON.parse(
-    await runQpdf(
-      binary,
-      [...password, "--json", "--json-key=encrypt", snapshot],
-      signal,
-    ),
-  );
-  if (info.encrypt.encrypted && !info.encrypt.capabilities.modifyassembly)
+  const { snapshot, password, encrypted, capabilities } =
+    await snapshotDocument(binary, file, directory, signal);
+  if (encrypted && !capabilities.modifyassembly)
     throw new Error(
       "This PDF doesn't allow rearranging pages. Ask the owner for an unrestricted copy.",
     );

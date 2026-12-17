@@ -1,4 +1,5 @@
-import { PDFDocument, PDFArray, PDFDict, PDFName, degrees } from "pdf-lib";
+import { hasSignature } from "../has-signature";
+import { PDFDocument, degrees } from "pdf-lib";
 import type {
   SignatureImage,
   SignaturePlacement,
@@ -20,31 +21,10 @@ export async function loadSignablePdf(bytes: Uint8Array) {
     throw new Error(
       "This PDF is protected and cannot be signed using this tool.",
     );
-  // Inspect parsed dictionaries, including indirect/compressed signature objects,
-  // rather than scanning raw bytes (which misses object streams).
-  const pending: unknown[] = pdf.context
-    .enumerateIndirectObjects()
-    .map(([, object]) => object);
-  const visited = new Set<unknown>();
-  while (pending.length) {
-    const object = pending.pop();
-    if (visited.has(object)) continue;
-    visited.add(object);
-    if (object instanceof PDFArray) pending.push(...object.asArray());
-    if (!(object instanceof PDFDict)) continue;
-    const type = object.lookup(PDFName.of("Type"));
-    const fieldType = object.lookup(PDFName.of("FT"));
-    if (
-      type === PDFName.of("Sig") ||
-      fieldType === PDFName.of("Sig") ||
-      object.has(PDFName.of("ByteRange")) ||
-      object.has(PDFName.of("DocMDP"))
-    )
-      throw new Error(
-        "This document contains a digital signature. Editing it may invalidate the existing signature.",
-      );
-    pending.push(...object.entries().map(([, value]) => value));
-  }
+  if (hasSignature(pdf))
+    throw new Error(
+      "This document contains a digital signature. Editing it may invalidate the existing signature.",
+    );
   return pdf;
 }
 

@@ -1,6 +1,8 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { PaperinAPI } from "../shared/types";
 const api: PaperinAPI = {
+  compress: (plan) => ipcRenderer.invoke("compress:export", plan),
+  cancelCompression: () => ipcRenderer.invoke("compress:cancel"),
   inspectRearrange: (id) => ipcRenderer.invoke("rearrange:inspect", id),
   exportRearrange: (plan) => ipcRenderer.invoke("rearrange:export", plan),
   cancelRearrange: () => ipcRenderer.invoke("rearrange:cancel"),

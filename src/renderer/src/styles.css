@@ -159,6 +159,7 @@ button:disabled:hover {
   min-height: 0;
 }
 .sidebar {
+  overflow-y: auto;
   width: 208px;
   flex-shrink: 0;
   background: #f7f9fd;
@@ -497,7 +498,7 @@ button:disabled:hover {
 }
 .tool-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
 .tool-card {
@@ -2154,7 +2155,25 @@ button:disabled:hover {
     padding-top: 25px;
   }
 }
+@media (max-height: 720px) {
+  .sidebar-privacy {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
+  .tool-cards {
+    gap: 8px;
+  }
+  .tool-cards .tool-card {
+    padding: 11px;
+  }
+  .tool-card h3 {
+    font-size: 11px;
+  }
+  .tool-card h3 svg {
+    display: none;
+  }
+
   .sidebar,
   .brand {
     width: 178px;

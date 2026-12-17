@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
   ArrowDownUp,
+  Shrink,
 } from "lucide-react";
 import type { Workspace } from "../../../shared/types";
 export function Home({
@@ -95,6 +96,13 @@ export function Home({
             title: "Split PDF",
             description: "Keep just what you need.",
             detail: "Extract & separate pages",
+          },
+          {
+            id: "compress" as const,
+            Icon: Shrink,
+            title: "Compress PDF",
+            description: "Fit a file size limit.",
+            detail: "Set a target in KB or MB",
           },
         ].map(({ id, Icon, title, description, detail }) => (
           <button className="tool-card" key={id} onClick={() => onNavigate(id)}>

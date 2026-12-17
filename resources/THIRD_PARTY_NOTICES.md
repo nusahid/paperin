@@ -7,3 +7,5 @@ PDF.js is licensed under Apache License 2.0. React, Vite, Zustand, Zod, and Luci
 The sample PDF is generated locally by Paperin and contains no user data.
 
 Signature editing uses pdf-lib (MIT), @pdf-lib/upng (MIT), @pdf-lib/standard-fonts (MIT), pako (MIT/Zlib), and pngjs (MIT). Their license files are included with the packaged dependencies.
+
+PDF compression uses @napi-rs/canvas (MIT) for local image processing, together with pdf-lib and qpdf.
